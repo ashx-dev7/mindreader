@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mind Reader</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #111;
+            font-family: Arial, sans-serif;
+            color: #fff;
+        }
+        .container {
+            background: #222;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+        h2 {
+            margin-bottom: 20px;
+            font-weight: normal;
+        }
+        input {
+            padding: 10px;
+            font-size: 18px;
+            width: 120px;
+            text-align: center;
+            border-radius: 4px;
+            border: none;
+            outline: none;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            background: #00ccff;
+            color: #000;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #0099cc;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #0f0;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Think of a number between 1 to 100:</h2>
+    <input type="number" id="userNumber" min="1" max="100" placeholder="Enter number">
+    <br>
+    <button onclick="readMind()">Read My Mind</button>
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+    function readMind() {
+        let num = document.getElementById("userNumber").value;
+        let result = document.getElementById("result");
+
+        if (num === "" || num < 1 || num > 100) {
+            result.style.color = "red";
+            result.innerHTML = "Please enter a number between 1 and 100!";
+        } else {
+            result.style.color = "#0f0";
+            result.innerHTML = "I knew you were thinking of " + num + " 😱";
+        }
+    }
+</script>
+</body>
+</html>
